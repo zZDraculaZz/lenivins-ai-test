@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f8fc">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%236647f6' d='M1 33 11 7h9l6 12 5-12h8L29 33h-9l-6-12-5 12Z'/%3E%3C/svg%3E">
+<title>NovaSkill — свой отдел продаж · Июнь — август 2026</title>
+<style>
+  :root {
+    --ink: #19192c;
+    --muted: #616479;
+    --purple: #6544f1;
+    --primary: #5c3be0;
+    --lilac: #f0edff;
+    --line: #e5e5ef;
+    --paper: #fff;
+    --canvas: #f7f8fc;
+    --green: #097455;
+    --mint: #e1f8ee;
+    --coral: #ec603b;
+    --brick: #b54222;
+    --peach: #fff0e9;
+    --radius: 22px;
+    --gap: 20px;
+    --bar: 76px;
+    --shadow: 0 2px 5px rgba(38,35,78,.025);
+  }
+  * { box-sizing: border-box }
+  html { scroll-padding-top: calc(var(--bar) + 20px) }
+  body { margin: 0; font: 16px/1.5 "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: var(--ink); background: var(--canvas); -webkit-font-smoothing: antialiased }
+  h1,h2,h3,h4,p,figure,ol,ul,dl,dd { margin: 0 }
+  button,input { font: inherit; color: inherit }
+  button,a,summary,input { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+  button,summary { cursor: pointer }
+  button { border: 0; background: none; padding: 0 }
+  a { color: inherit; text-decoration: none }
+  svg { display: block }
+  button,a { transition: background-color .18s, color .18s, box-shadow .18s }
+  :focus-visible { outline: 3px solid #2555ea; outline-offset: 4px }
+  [hidden] { display: none !important }
+  ::selection { color: #1b1442; background: #dfd8ff }
+  strong,b { font-weight: 650 }
+  .container { width: min(90%, 1248px); margin-inline: auto }
+  .icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; width: 20px; height: 20px; flex: none }
+  .symbols,.sr-only,.skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0 }
+  .skip:focus { position: fixed; z-index: 99; top: 8px; left: 10px; padding: 12px; background: white }
+  /* Навигация */
+  .header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line) }
+  .nav-bar,.brand,.nav,.nav-link,.btn,.section-head,.eyebrow,.tabs,.card-head,.growth,.badge,.with-icon { display: flex; align-items: center }
+  .nav-bar { height: calc(var(--bar) - 1px); justify-content: space-between; gap: 22px }
+  .brand { gap: 9px; font-size: 26px; letter-spacing: -1.1px; font-weight: 750; line-height: 1.1 }
+  .brand svg { width: 39px; height: 37px }
+  .nav { gap: clamp(20px, 3vw, 44px); align-self: stretch }
+  .nav-link { align-self: stretch; font-size: 15px; font-weight: 550; color: #53556a; position: relative }
+  .nav-link[aria-current],.nav-link:hover { color: var(--primary) }
+  .nav-link[aria-current]::after { content: ""; position: absolute; height: 3px; bottom: -1px; left: 0; right: 0; border-radius: 3px 3px 0 0; background: var(--purple) }
+  .btn { justify-content: center; gap: 10px; width: fit-content; font-size: 15px; line-height: 1.35; font-weight: 600; border-radius: 12px; min-height: 44px; padding: 10px 18px }
+  .btn-outline { border: 1px solid #dcdce7; background: #fff }
+  .btn-outline:hover { color: var(--primary); background: #f9f8ff; border-color: #c8bffb }
+  .btn-primary { color: #fff; background: linear-gradient(115deg,#704bfa,#5c38ed); box-shadow: 0 4px 8px #5427ed16; gap: 18px; font-size: 16px; padding: 15px 22px; min-height: 52px }
+  .btn-primary:hover { background: #512ed8; box-shadow: 0 5px 16px #5528db3b }
+  .btn-primary[aria-expanded=true] .icon { transform: rotate(180deg) }
+  .menu { display: none }
+  /* Обзор */
+  .overview { padding-top: 28px }
+  .hero { isolation: isolate; position: relative; overflow: hidden; border-radius: 28px; background: radial-gradient(ellipse 42% 93% at 79% 100%,#cec6ff80,transparent), linear-gradient(108deg,#efedff 7%,#e8e6ff 56%,#e2dcff 100%); box-shadow: inset 0 0 0 1px #4d25d009 }
+  .hero-copy { position: relative; padding: 42px clamp(30px,3.6vw,56px) 44px; width: 61% }
+  .eyebrow { gap: 11px; font-size: 14px; font-weight: 550; color: #585874 }
+  .overline { font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; font-size: 12px; color: var(--primary) }
+  .eyebrow .overline { display: flex; align-items: center; gap: 9px }
+  .eyebrow .overline::before { content: ""; width: 8px; height: 8px; background: var(--purple); border-radius: 50% }
+  .eyebrow .sep { width: 1px; height: 14px; background: #c3bde6; margin: 0 4px }
+  h1,h2,h3,h4 { line-height: 1.16; text-wrap: balance }
+  h1 { font-size: clamp(44px,4.5vw,65px); font-weight: 700; line-height: 1.08; letter-spacing: -.052em; margin: 19px 0 16px }
+  .lead { font-size: clamp(17px,1.34vw,19px); line-height: 1.52; color: #494961; max-width: 560px; letter-spacing: -.012em; text-wrap: pretty }
+  .lead strong { color: #29283e }
+  .hero .btn { margin-top: 28px }
+  .hero-art { position: absolute; z-index: -1; right: 0; top: 0; height: 100%; width: 48%; pointer-events: none; overflow: visible }
+  /* Блоки и переключатели */
+  .section { margin-top: 44px }
+  .section-head { justify-content: space-between; gap: 18px; margin-bottom: 20px }
+  h2 { font-size: clamp(28px,2.38vw,34px); font-weight: 680; letter-spacing: -.039em }
+  h3 { font-size: 20px; font-weight: 650; letter-spacing: -.025em }
+  h4 { font-size: 17px; font-weight: 650; letter-spacing: -.015em }
+  .tabs { background: #ececf4; border-radius: 13px; padding: 4px; gap: 2px; width: fit-content }
+  .tabs button { min-height: 37px; padding: 7px 21px 8px; border-radius: 10px; color: #55586c; font-size: 15px; line-height: 1.3; font-weight: 550 }
+  .tabs button:hover { color: var(--primary); background: #ffffff80 }
+  .tabs button[aria-pressed=true] { color: #fff; background: var(--purple); box-shadow: 0 2px 5px #4c2dcf24 }
+  .grid { display: grid; gap: var(--gap); grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .three { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .panel { background: white; border-radius: var(--radius); padding: 28px; border: 1px solid var(--line); box-shadow: var(--shadow); min-width: 0 }
+  .card-head { gap: 12px }
+  .tile { width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--lilac); color: var(--purple) }
+  .tile .icon { width: 23px; height: 23px }
+  .peach { color: #e85c32; background: var(--peach) }
+  .amber { color: #cc8200; background: #fff5d8 }
+  .soft { color: var(--muted); font-size: 15px; line-height: 1.52 }
+  .kpi { display: flex; gap: 8px; align-items: baseline; margin: 19px 0 0; line-height: 1.1; flex-wrap: wrap }
+  .number { font-size: 48px; font-weight: 660; letter-spacing: -.045em; line-height: 1.1 }
+  .unit { color: var(--muted); font-size: 16px; font-weight: 450; letter-spacing: 0 }
+  .growth,.badge { font-size: 14px; font-weight: 600; line-height: 1.3; border-radius: 30px; padding: 5px 10px; gap: 4px; color: var(--green); background: var(--mint); white-space: nowrap }
+  .growth { margin-left: auto; align-self: center; margin-top: 6px }
+  .growth.base,.badge.neutral { color: #5d5e75; background: #f1f2f7 }
+  .growth .icon { width: 17px; height: 17px; stroke-width: 2.1 }
+  .traffic .panel { padding: 24px 26px 21px; display: flex; flex-direction: column }
+  .traffic h3 { font-size: 18px }
+  .trend { --series: var(--purple); --label: var(--primary) }
+  .trend.hot { --series: var(--coral); --label: var(--brick) }
+  .plot { margin: 18px 0 0; height: 114px; position: relative; color: var(--series); border-bottom: 1px solid var(--line) }
+  .plot svg { width: 100%; height: 100%; overflow: visible }
+  .plot .guides { fill: none; stroke: #e6e5f0; stroke-dasharray: 4 4; stroke-width: 1 }
+  .series { stroke: currentColor; stroke-width: 3.2; stroke-linejoin: round; fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round }
+  .dot,.plot-value { position: absolute; top: var(--y); left: var(--x); transform: translate(-50%,-50%) }
+  .dot { width: 11px; height: 11px; background: #fff; border-radius: 50%; border: 2.6px solid currentColor }
+  .point.selected .dot { background: currentColor; border: 2px solid white; box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 18%,transparent); width: 15px; height: 15px }
+  .plot-value { text-shadow: 0 0 4px #fff, 0 0 2px #fff; color: #4e5067; font-size: 14px; font-weight: 600; transform: translate(-50%,calc(-100% - 10px)) }
+  .point.selected .plot-value { color: var(--label); font-weight: 700 }
+  .months { position: relative; display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; margin-top: 9px }
+  .months span { text-align: center; min-width: 16%; white-space: nowrap }
+  .months span:nth-child(2) { position: absolute; left: 50%; transform: translateX(-50%) }
+  .months .selected { color: var(--label); font-weight: 650 }
+  .peak .badge { margin-left: auto; font-size: 13px }
+  .peaks { margin-top: auto; padding-top: 20px }
+  .peaks div,.row { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+  .peaks div { padding: 15px 0; border-top: 1px solid var(--line); color: #505168; font-size: 15px; line-height: 1.35 }
+  .peaks div:last-child { padding-bottom: 5px }
+  .peaks dd { font-size: 23px; font-weight: 650; letter-spacing: -.025em; color: var(--ink) }
+  /* Сервис и показатели команды */
+  .note,.insight { display: flex; gap: 12px; align-items: flex-start; color: #434361; font-size: 15px; line-height: 1.55 }
+  .note { padding: 15px 18px; border-radius: 14px; background: #f4f3ff }
+  .note .icon,.insight .icon { margin-top: 2px; color: var(--primary) }
+  .decision { margin-top: var(--gap); scroll-margin-top: 4px }
+  .decision h2 { font-size: clamp(22px,2.1vw,29px) }
+  .decision ol { list-style: none; padding: 0; counter-reset: action; margin: 30px 0; gap: 32px }
+  .decision h3 { font-size: 18px; text-wrap: pretty; line-height: 1.35 }
+  .decision h3::before { counter-increment: action; content: counter(action) ". "; color: var(--primary) }
+  .decision li p { font-size: 16px; color: #505166; margin-top: 10px }
+  .blue { background: #eaf2ff; color: #346ad5 }
+  .response { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 14px; margin: 26px 0 23px }
+  .response .number,.crew .number { font-size: 40px }
+  .service { display: flex; flex-direction: column }
+  .speed { margin: auto 0 }
+  .speed .row { font-size: 16px; color: #46485d }
+  .speed strong { font-size: 19px; color: var(--ink) }
+  .track { height: 10px; border-radius: 10px; background: #eeedf7; margin: 9px 0 18px }
+  .track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(100deg, #886cff,#6440f8) }
+  .service .note { margin-top: 10px }
+  .pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px }
+  .pair > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px }
+  .pair dt { color: var(--muted); font-size: 15px; line-height: 1.4 }
+  .pair dd { font-weight: 650; line-height: 1.15; letter-spacing: -.035em }
+  .crew { padding: 23px 0; border-bottom: 1px solid var(--line); margin-bottom: 19px }
+  .activity-data { margin-top: 16px }
+  .activity-data dd { font-size: 24px }
+  /* Воронка. Толщина потока пропорциональна доле от исходных 100. */
+  #segment button[aria-pressed=true]:last-child { background: #b54222; box-shadow: 0 2px 4px #b9481620 }
+  .funnel { --pale:#f2f0ff; --light:#8c6ff9; --middle:#7955f4; --dark:#5633e3 }
+  .funnel.hot { --pale:#fff2ec; --light:#e96237; --middle:#dc5128; --dark:#b54222 }
+  .funnel .badge { color: var(--dark); background: var(--pale); padding: 7px 14px; font-size: 15px }
+  .stages { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 0; margin: 26px 0 18px; list-style: none; text-align: center }
+  .stages li { padding: 0 10px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 8px }
+  .stages span { color: #52546a; text-wrap: balance; line-height: 1.35 }
+  .stages b { font-size: 40px; letter-spacing: -.04em; line-height: 1.15 }
+  .stages li:last-child b { color: var(--dark) }
+  .ribbon { width: 100%; height: 110px }
+  .insight { margin-top: 22px; font-size: 16px }
+  .insight .icon { color: var(--dark) }
+  /* Планирование */
+  .with-icon { gap: 9px }
+  .planning { grid-template-columns: minmax(0,.90fr) minmax(0,1.1fr) }
+  .planning .soft { margin-top: 17px }
+  .shift { display: flex; flex-direction: column }
+  .slider-title { margin-top: 26px; font-weight: 600; line-height: 1.3 }
+  .stepper { display: flex; align-items: center; gap: 6px }
+  .stepper button { display: grid; place-items: center; border-radius: 11px; width: 40px; height: 40px; background: var(--lilac); color: var(--primary) }
+  .stepper button:hover:not(:disabled) { background: #e1dcff }
+  .stepper button:disabled { background: var(--canvas); color: #87889d; cursor: default }
+  #count { font-weight: 670; font-size: 24px; min-width: 1.6em; text-align: center }
+  #people { --pct:37.5%; appearance: none; width: 100%; height: 40px; cursor: pointer; margin: 10px 0 0; background: transparent; border-radius: 5px; touch-action: pan-y }
+  #people::-webkit-slider-runnable-track { height: 8px; background: linear-gradient(to right,var(--purple) var(--pct),#e9e7f6 var(--pct)); border-radius: 10px }
+  #people::-webkit-slider-thumb { appearance: none; height: 24px; width: 24px; border-radius: 50%; background: var(--purple); border: 3px solid #fff; box-shadow: 0 1px 8px #382c8e56; margin-top: -8px }
+  #people::-moz-range-track { height: 8px; background: linear-gradient(to right,var(--purple) var(--pct),#e9e7f6 var(--pct)); border-radius: 10px }
+  #people::-moz-range-thumb { height: 18px; width: 18px; border-radius: 50%; background: var(--purple); border: 3px solid #fff; box-shadow: 0 1px 8px #382c8e56 }
+  .ticks { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin: -2px 0 16px }
+  .ticks span { width: 24px; text-align: center }
+  .ticks .selected { color: var(--primary); font-weight: 700 }
+  #calculation { margin: auto 0 }
+  .shift-info { margin: 10px 0 20px; border-top: 1px solid var(--line); padding-top: 20px }
+  .shift-info dd { font-size: 32px }
+  .shift-state { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 13px 17px; border-radius: 13px; background: var(--mint); color: var(--green) }
+  .shift-state b { font-size: 18px }
+  .shift-state span { font-size: 15px }
+  .shift-state.deficit { background: var(--peach); color: var(--brick) }
+  .shift-state.extra { background: var(--lilac); color: var(--primary) }
+  .fine { font-size: 14px; line-height: 1.48; color: var(--muted) }
+  .shift .fine { margin-top: 15px }
+  table { border-collapse: collapse; width: 100%; margin: 11px 0 18px; text-align: center; line-height: 1.28 }
+  th,td { padding: 13px 5px; border-bottom: 1px solid var(--line) }
+  th { font-weight: 600 }
+  th:first-child { text-align: left; padding-left: 0 }
+  thead th { color: var(--muted); font-size: 14px; font-weight: 500; vertical-align: bottom }
+  td { font-size: 18px; font-weight: 620; font-variant-numeric: tabular-nums }
+  td:last-child { color: var(--primary); font-weight: 700; background: #f7f6ff }
+  .roster .soft b { color: #414357 }
+  .reserve { border-left: 3px solid #9076ff; margin-top: 19px; padding-left: 14px }
+  .reserve h4 { color: #433781; font-size: 16px }
+  .reserve p { font-size: 15px; margin-top: 6px; color: #565671 }
+  /* Методика */
+  .methodology { padding-block: 0 }
+  details:not(:last-child) { border-bottom: 1px solid var(--line) }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 22px 0; font-weight: 600; font-size: 18px; line-height: 1.4; letter-spacing: -.015em }
+  summary::-webkit-details-marker { display: none }
+  summary:hover,details[open] summary { color: var(--primary) }
+  summary .icon { width: 22px; height: 22px; color: var(--primary) }
+  details[open] summary .icon,.footer .icon { transform: rotate(180deg) }
+  details div { max-width: 960px; color: #4c4e63; padding: 0 0 24px }
+  details p + p { margin-top: 12px }
+  .footer { display: flex; padding: 38px 0 44px; gap: 20px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 15px }
+  .footer a { color: var(--primary); font-weight: 600; white-space: nowrap; min-height: 44px }
+  .footer a:hover { text-decoration: underline }
+  .footer .icon { width: 17px }
+  #method-link[aria-current] { color: var(--primary); border-color: #bbaeef }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth }
+    .btn-primary .icon,summary .icon { transition: transform .18s }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before,*::after { transition: none !important }
+  }
+  @media (max-width: 1220px) {
+    .container { width: 93% }
+    .traffic .panel { padding: 22px 20px 20px }
+    .panel { padding-inline: 23px }
+    .growth { padding-inline: 8px; font-size: 13px }
+    .traffic .number { font-size: 44px }
+    .traffic .unit { font-size: 15px }
+    .lead { max-width: 530px }
+    .hero-copy { width: 60%; padding-block: 36px }
+    .hero-art { width: 46.5% }
+    .card-head { gap: 10px }
+    .planning { grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr) }
+  }
+  @media (max-width: 1060px) {
+    :root { --gap: 16px; --bar: 70px }
+    .nav { gap: 23px }
+    .traffic .panel { padding-inline: 17px }
+    .traffic .kpi { gap: 6px }
+    .traffic .number { font-size: 39px }
+    .traffic .unit { font-size: 14px }
+    .traffic .tile { width: 36px; height: 36px }
+    .traffic .tile .icon { width: 21px; height: 21px }
+    .peak .badge { font-size: 12px; padding-inline: 7px }
+    .peaks div { font-size: 14px }
+    .hero-copy { width: 60%; padding: 33px }
+    .hero-art { right: -1%; width: 47% }
+    .lead { font-size: 16px }
+    .hero .btn { margin-top: 22px }
+    .shift-state { padding-inline: 13px }
+    .planning { grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr) }
+    .decision ol { gap: 23px }
+    }
+  @media (min-width: 980px) and (max-width: 1005px) {
+    .growth { padding-inline: 6px; gap: 3px }
+  }
+  @media (max-width: 979px) {
+    :root { --bar: 66px; --radius: 19px }
+    .brand { font-size: 23px; gap: 7px }
+    .brand svg { width: 34px; height: 33px }
+    .nav-bar { gap: 12px }
+    .nav { gap: 17px }
+    .nav-link { font-size: 14px }
+    .btn-outline { font-size: 14px; min-height: 40px; padding: 9px 12px }
+    .section { margin-top: 36px }
+    .section-head { margin-bottom: 16px }
+    .overview { padding-top: 20px }
+    .hero { border-radius: 22px }
+    .hero-copy { width: 62%; padding: 28px }
+    .hero-art { width: 44%; right: -1.4% }
+    .eyebrow { font-size: 13px; gap: 9px }
+    .overline { font-size: 11px; letter-spacing: 1px }
+    h1 { font-size: 4.9vw; margin: 14px 0 }
+    h3 { font-size: 18px }
+    .hero .btn { font-size: 15px; padding: 13px 19px; min-height: 48px }
+    .decision ol { grid-template-columns: 1fr; gap: 19px; margin: 24px 0 }
+    .decision li p { margin-top: 6px }
+    .traffic { grid-template-columns: repeat(2, minmax(0,1fr)) }
+    .traffic .panel { padding: 22px }
+    .traffic .number { font-size: 44px }
+    .growth { font-size: 14px }
+    .traffic .peak { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 32px; align-items: center }
+    .peak .badge { margin-left: 5px; font-size: 13px; padding-inline: 10px }
+    .peak .kpi { margin-top: 10px }
+    .peak .peaks { grid-area: 1/2/4/3; padding: 0; margin: 0 }
+    .peaks div:first-child { padding-top: 5px; border-top: 0 }
+    .peaks div { font-size: 15px }
+    .response .number,.crew .number { font-size: 34px }
+    .service .note { padding: 12px 14px }
+    .pair dt { font-size: 14px }
+    .stages li { padding-inline: 6px }
+    .stages span { font-size: 15px }
+    .planning { grid-template-columns: repeat(2,minmax(0,1fr)) }
+    .stepper { gap: 4px }
+    .stepper button { width: 38px; height: 38px }
+    .shift-state { flex-wrap: wrap }
+    .slider-title { font-size: 15px }
+    th,td { padding-inline: 3px; font-size: 16px }
+    thead th { font-size: 13px }
+    .shift-info dd { font-size: 29px }
+  }
+  @media (max-width: 815px) {
+    .menu { display: flex; padding: 0; height: 42px; width: 42px }
+    .menu[aria-expanded=true] { background: var(--lilac); color: var(--primary) }
+    .nav { display: none; position: absolute; top: calc(100% + 1px); left: 0; right: 0; background: white; padding: 8px 3.5% 15px; box-shadow: 0 14px 22px #3227671c; border-radius: 0 0 18px 18px; max-height: calc(100dvh - var(--bar)); overflow: auto }
+    .nav.visible { display: grid; gap: 2px }
+    .nav-link { font-size: 16px; padding: 12px 15px; border-radius: 10px }
+    .nav-link[aria-current] { background: var(--lilac) }
+    .nav-link[aria-current]::after { display: none }
+    #method-link { margin-left: auto }
+    .hero-copy { padding: 25px }
+    .eyebrow .sep { margin: 0 1px }
+    .traffic .panel, .panel { padding-inline: 20px }
+    .planning { grid-template-columns: 1fr }
+    .shift-info { margin-top: 6px }
+    .growth { font-size: 13px }
+    .pair { gap: 14px 12px }
+    .response { margin: 24px 0 20px }
+    .speed .row { font-size: 15px }
+    .note { gap: 10px }
+    .stages span { font-size: 14px }
+    .stages b { font-size: 34px }
+    .ribbon { height: 96px }
+    .footer { padding-block: 26px }
+  }
+  @media (max-width: 699px) {
+    :root { --bar: 62px; --gap: 14px }
+    .container { width: calc(100% - 32px) }
+    .overview { padding-top: 16px }
+    .hero { display: flex; flex-direction: column; padding: 25px clamp(20px,5vw,32px) 22px; border-radius: 21px; background: radial-gradient(ellipse at 72% 74%,#cec4ff8a,transparent 57%),linear-gradient(120deg,#f0eeff,#e3dfff) }
+    .hero-copy { display: contents }
+    .hero-copy .eyebrow,.hero .btn { position: relative; z-index: 1 }
+    .hero-art { position: relative; width: min(100%,334px); height: auto; aspect-ratio: 5/3; margin: 8px auto 12px; right: auto; transform: translateX(2.5%); mask-image: linear-gradient(transparent 0%,#000 6%,#000 96%,transparent 100%),linear-gradient(to left,transparent,#000 15%); mask-composite: intersect }
+    .hero .btn { order: 1; margin: 0; width: 100%; font-size: 16px }
+    .eyebrow { font-size: 12px; line-height: 1.35; gap: 8px }
+    .eyebrow .overline { font-size: 10px; letter-spacing: .9px; gap: 6px }
+    .eyebrow .overline::before { width: 6px; height: 6px }
+    .eyebrow .sep { height: 12px; margin: 0 2px }
+    h1 { font-size: clamp(28px,8.85vw,46px); margin: 17px 0 12px }
+    .hero .lead { line-height: 1.5; max-width: none; text-wrap: pretty }
+    .section { margin-top: 32px }
+    .section-head { flex-wrap: wrap; gap: 14px }
+    h2 { font-size: 27px }
+    .grid { grid-template-columns: minmax(0,1fr) }
+    .traffic .peak { display: flex; align-items: stretch; gap: 0 }
+    .traffic .panel,.panel { padding: 21px 20px }
+    .traffic .kpi { margin-top: 15px; gap: 8px }
+    .traffic .number { font-size: 43px }
+    .traffic .unit { font-size: 15px }
+    .growth { padding: 6px 9px; font-size: 14px }
+    .plot { height: 106px; margin-top: 14px }
+    .peak .badge { margin-left: auto }
+    .peak .peaks { padding-top: 17px }
+    .peaks div { padding: 12px 0 }
+    .peaks div:first-child { padding-top: 12px; border-top: 1px solid var(--line) }
+    .peaks div:last-child { padding-bottom: 0 }
+    .response { margin: 20px 0 22px }
+    .activity-data dd { font-size: 23px }
+    .service .note { margin-top: 4px }
+    .decision .card-head { align-items: flex-start }
+    .decision h2 { font-size: 21px; text-wrap: pretty }
+    .decision h3 { font-size: 17px }
+    .decision li p { font-size: 15px }
+    .decision ol { gap: 17px; margin-block: 19px }
+    .note { padding: 14px }
+    .ribbon { display: none }
+    .funnel-caption { flex-wrap: wrap; gap: 10px }
+    .stages { grid-template-columns: 1fr; gap: 18px; margin: 22px 0; text-align: left }
+    .stages li { padding: 0 0 17px; position: relative; flex-direction: row; justify-content: space-between; gap: 16px }
+    .stages li::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; background: linear-gradient(to right,var(--dark) var(--width),var(--pale) var(--width)); height: 9px; border-radius: 9px }
+    .stages span { font-size: 15px; text-wrap: pretty }
+    .stages b { font-size: 26px }
+    .insight { padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; gap: 9px }
+    .planning .soft { margin-top: 15px }
+    .slider-title { margin-top: 20px }
+    .shift-info dd { font-size: 28px }
+    .panel.methodology { padding-block: 0 }
+    summary { padding: 18px 0; font-size: 16px }
+    details div { font-size: 15px; padding-bottom: 20px }
+    .footer { font-size: 14px; gap: 12px; padding-block: 23px }
+    .footer .with-icon { gap: 5px }
+  }
+  @media (max-width: 585px) {
+    .section-head { flex-direction: column; align-items: stretch; margin-bottom: 14px }
+    .tabs { width: 100% }
+    .tabs button { flex: 1 1 0; min-height: 40px; padding: 8px 10px }
+    #team .section-head { gap: 8px }
+    .with-icon.soft { font-size: 14px; gap: 6px }
+    .with-icon.soft .icon { width: 16px; height: 16px }
+    .nav-bar { gap: 8px }
+    .brand { font-size: 22px }
+    .brand svg { width: 32px }
+    #method-link { padding: 9px 11px; gap: 7px }
+    #method-link .icon { width: 18px; height: 18px }
+    .stepper button { width: 40px; height: 40px }
+    .footer b { display: block }
+    .footer b + span { display: none }
+    .funnel .badge { font-size: 14px; padding: 6px 10px }
+  }
+  @media (max-width: 403px) {
+    .traffic .panel,.panel { padding-inline: 17px }
+    .growth { padding: 5px 8px; font-size: 13px; gap: 3px }
+    .traffic .number { font-size: 40px }
+    .traffic .unit { font-size: 14px }
+    .traffic .kpi { gap: 6px }
+    .peak .badge { padding-inline: 8px; font-size: 12px }
+    .peaks div { font-size: 14px }
+    .tile { width: 36px; height: 36px; border-radius: 11px }
+    .tile .icon { width: 21px; height: 21px }
+    .card-head { gap: 9px }
+    .shift-state { padding-inline: 12px }
+    .shift-state b { font-size: 16px }
+    .shift-state span { font-size: 14px }
+    .pair dt { font-size: 14px }
+    .shift-info dd { font-size: 26px }
+    .hero .btn { font-size: 15px; padding-inline: 10px; gap: 12px }
+    #methods-title { font-size: 25px }
+    .footer { font-size: 13px }
+  }
+  @media (max-width: 354px) {
+    .container { width: calc(100% - 24px) }
+    .brand { font-size: 20px; gap: 5px }
+    .brand svg { width: 29px }
+    #method-link { padding-inline: 8px }
+    .eyebrow { gap: 5px; font-size: 11px }
+    .eyebrow .overline { letter-spacing: .5px }
+    .hero { padding-inline: 16px }
+    .hero .lead { font-size: 15px }
+    .traffic .panel,.panel { padding-inline: 14px }
+    .traffic .number { font-size: 36px }
+    .tabs button { padding-inline: 4px }
+    .stepper { gap: 1px }
+    .growth { font-size: 12px; padding: 5px 6px }
+    th,td { font-size: 15px; padding-inline: 2px }
+    thead th { font-size: 12px }
+  }
+  @media (forced-colors: active) {
+    .tabs button[aria-pressed=true],.nav-link[aria-current] { outline: 2px solid Highlight; outline-offset: -3px }
+    .btn,.stepper button,.panel { border: 1px solid ButtonText }
+    #people { appearance: auto }
+  }
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 6.5V12l3.8 2.3"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 15v-4a9 9 0 0 1 18 0v4q0 6-6 6h-3"/><rect x="3" y="11" width="4.5" height="7.5" rx="2"/><rect x="16.5" y="11" width="4.5" height="7.5" rx="2"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4m-2-4h2M9 13v2m6-2v2M2 12v3m20-3v3"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.4" stroke-width="2.25"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h.3m4.5 0h.3m4.5 0h.3M7 17.5h.3m4.5 0h.3"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/><path d="M3 7h2m6 0h10M3 17h10m6 0h2"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.1"/><circle cx="12" cy="12" r="5.1"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m4 16 6-6 4 4 7-8m-6 0h6v6"/></symbol>
+  <symbol id="i-warm" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20v-1.3a4.2 4.2 0 0 1 4.2-4.2h4.6a4.2 4.2 0 0 1 4.2 4.2V20M16 4.7a3.5 3.5 0 0 1 0 6.6m2 3.6c2.7.7 3.5 2 3.5 5.1"/></symbol>
+  <symbol id="i-hot" viewBox="0 0 24 24"><path d="M12.1 2.3c.7 5.3-5.1 6.2-4.2 10-1.6-.6-2.4-1.8-2.5-3.2-3.9 6.6.5 12.2 6.6 12.2 4.6 0 7.6-3.2 7.6-7.6 0-4.3-3.8-5.5-3.8-8.2-.6.8-.7 1.5-.8 2.2-.5-2.5-1.3-4.1-2.9-5.4Z"/><path d="M9.4 20.5c-1.3-3.3 2.3-4.8 2.8-7.4 2 2 3.8 5.1 2.3 7.5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.6 2 4 14h7l-.8 8L20 10h-7z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+</svg>
+<a class="skip" href="#main">К содержанию</a>
+<header class="header">
+  <div class="container nav-bar">
+    <a href="#overview" class="brand" aria-label="NovaSkill, в начало">
+      <svg viewBox="0 0 42 36" aria-hidden="true"><defs><linearGradient id="logo" x2="1" y2=".5"><stop stop-color="#997cff"/><stop offset="1" stop-color="#5734eb"/></linearGradient></defs><path fill="#704bfa" d="M.7 30.1 10.8 4.8q.8-2.1 3.1-2.1h8L11 31.2q-.8 2-3.3 2h-5q-3 0-2-3.1Z"/><path fill="#4625c3" d="m11.2 4 8.7 26.7q1 2.5 3.6 2.5h6.1L21 5q-.7-2.3-3-2.3h-4.2q-2.2 0-2.6 1.3Z"/><path fill="url(#logo)" d="M20.8 32 31.7 4.7q.9-2 3.1-2H40q2.7 0 1.6 3L31.4 31.1q-.9 2.1-3.2 2.1h-4.8q-1.8 0-2.6-1.2Z"/></svg>
+      NovaSkill
+    </a>
+    <nav class="nav" id="nav" aria-label="Разделы отчёта">
+      <a class="nav-link" href="#overview" aria-current="location">Обзор</a>
+      <a class="nav-link" href="#traffic">Спрос</a>
+      <a class="nav-link" href="#outsource">Аутсорс</a>
+      <a class="nav-link" href="#funnel">Воронка</a>
+      <a class="nav-link" href="#team">Штат</a>
+    </nav>
+    <a class="btn btn-outline" id="method-link" href="#methods"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Методика</a>
+    <button class="menu btn btn-outline" type="button" aria-label="Меню разделов" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<main id="main" class="container" tabindex="-1">
+  <section class="overview" id="overview" aria-labelledby="title">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="overline">Аналитика продаж</span><span class="sep"></span>Июнь — август 2026</div>
+        <h1 id="title">Свой отдел продаж</h1>
+        <p class="lead"><strong>Начните с пилота вечерней смены.</strong> С&nbsp;18:30 до&nbsp;22:30 приходит 64% контактов, а&nbsp;медиана первого касания составляет 8&nbsp;ч&nbsp;40&nbsp;мин.</p>
+        <button class="btn btn-primary" id="show-decision" type="button" aria-expanded="false" aria-controls="decision">Показать рекомендацию<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button>
+      </div>
+      <svg class="hero-art" viewBox="0 0 600 360" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <pattern id="grid" width="112" height="54" patternUnits="userSpaceOnUse" x="10" y="3">
+            <path d="M0 0 112 54M112 0 0 54" stroke="#8d7cff" stroke-width=".85" opacity=".27" fill="none"/>
+          </pattern>
+          <linearGradient id="fade"><stop offset=".105" stop-color="white" stop-opacity="0"/><stop offset=".43" stop-color="white"/><stop offset="1" stop-color="white"/></linearGradient>
+          <mask id="mesh" x="-100" y="-100" width="920" height="560" maskUnits="userSpaceOnUse"><rect x="-100" y="-100" width="920" height="560" fill="url(#fade)"/></mask>
+          <linearGradient id="glass">
+            <stop stop-color="#8774fb"/><stop offset=".025" stop-color="#c7c0ff"/><stop offset=".08" stop-color="#bbb1ff"/>
+            <stop offset=".42" stop-color="#9985ff"/><stop offset=".475" stop-color="#b2a9ff"/><stop offset=".497" stop-color="#d2cbff"/>
+            <stop offset=".528" stop-color="#8a77fb"/><stop offset=".6" stop-color="#7b68fc"/><stop offset=".94" stop-color="#5131db"/>
+            <stop offset=".985" stop-color="#7762fe"/><stop offset="1" stop-color="#b3a6ff"/>
+          </linearGradient>
+          <linearGradient id="glass-shade" x1=".42" y1="0" x2=".55" y2="1">
+            <stop stop-color="#d4dbff" stop-opacity=".8"/><stop offset=".42" stop-color="#9288ff" stop-opacity=".03"/><stop offset=".93" stop-color="#4521de" stop-opacity=".72"/><stop offset="1" stop-color="#aa99ff" stop-opacity=".86"/>
+          </linearGradient>
+          <linearGradient id="cap-fill" x1=".13" y1=".15" x2=".82" y2=".88">
+            <stop stop-color="#eaeaff"/><stop offset=".38" stop-color="#c2bbff"/><stop offset=".83" stop-color="#9c88ff"/><stop offset="1" stop-color="#cdd3ff"/>
+          </linearGradient>
+          <linearGradient id="bottom-line" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#fbfdff" stop-opacity="0"/><stop offset=".52" stop-color="#e9edff" stop-opacity=".95"/><stop offset=".84" stop-color="#ecdfff" stop-opacity=".2"/><stop offset="1" stop-color="#a792ff" />
+          </linearGradient>
+          <path id="cap" d="M-64-5-11-30Q0-35 11-30L64-5Q75 0 64 5L11 30Q0 35-11 30L-64 5Q-75 0-64-5Z" fill="url(#cap-fill)" stroke="#fafaff" stroke-width="1.65"/>
+          <path id="rim" d="M-69.5 -2Q-69.5 4-63 7L-11 31Q0 36 11 31L63 7Q69.5 4 69.5 -2" fill="none" stroke="url(#bottom-line)" stroke-width="1.6"/>
+          <path id="floor" d="M-76 0 0-37 76 0 0 37Z" fill="#5227e1"/>
+          <filter id="blur" x="-50%" y="-100%" width="220%" height="320%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="11"/></filter>
+          <filter id="cast" x="-40%" y="-100%" width="200%" height="320%"><feGaussianBlur stdDeviation="5"/></filter>
+          <linearGradient id="arrow-side" x1=".03" y1="1" x2=".96" y2=".2">
+            <stop stop-color="#9680fc"/><stop offset=".32" stop-color="#6b3eec"/><stop offset=".55" stop-color="#2b0bbe"/><stop offset=".74" stop-color="#4921eb"/><stop offset=".86" stop-color="#27118f"/><stop offset="1" stop-color="#7b69ff"/>
+          </linearGradient>
+          <linearGradient id="arrow-face" x1="0" y1=".6" x2="1" y2=".4">
+            <stop stop-color="#c3b7ff"/><stop offset=".19" stop-color="#9175ff"/><stop offset=".52" stop-color="#5a30fa"/><stop offset=".83" stop-color="#633cff"/><stop offset=".94" stop-color="#8b6dff"/><stop offset="1" stop-color="#907fff"/>
+          </linearGradient>
+          <linearGradient id="arrow-shine" x1="0" y1="1" x2=".4" y2=".04">
+            <stop stop-color="#fff" stop-opacity=".53"/><stop offset=".3" stop-color="#fff" stop-opacity=".05"/><stop offset=".7" stop-color="#7b58fa" stop-opacity=".1"/><stop offset="1" stop-color="#eeeaff" stop-opacity=".22"/>
+          </linearGradient>
+          <path id="arrow" d="M52 177C156 180 275 136 345 65L320 52Q313 47 322 44L421 21Q429 19 428 27L411 119Q409 128 403 122L379 97C294 177 160 202 52 183Q45 181 52 177Z"/>
+          <path id="star" d="M0-28C4-7 6-4 24 0 6 4 4 7 0 28-4 7-6 4-24 0-6-4-4-7 0-28Z"/>
+        </defs>
+        <rect x="-100" y="-100" width="920" height="560" fill="url(#grid)" mask="url(#mesh)"/>
+        <g opacity=".72" stroke="#b5a2fa" fill="none" stroke-dasharray="4 6">
+          <path d="M117 322V133M221 301V70M325 282V50M429 261V2"/>
+        </g>
+        <g transform="translate(4 9)" filter="url(#blur)" opacity=".3">
+          <use href="#floor" x="117" y="299"/><use href="#floor" x="221" y="278"/>
+          <use href="#floor" x="325" y="257"/><use href="#floor" x="429" y="236"/>
+        </g>
+        <g transform="translate(0 3)" filter="url(#cast)" opacity=".32">
+          <use href="#floor" x="117" y="299"/><use href="#floor" x="221" y="278"/>
+          <use href="#floor" x="325" y="257"/><use href="#floor" x="429" y="236"/>
+        </g>
+        <g transform="translate(429 83)" opacity="1">
+          <defs><path id="pillar3" d="M-69.5 0V148q0 8 8 12L-10 184q10 4.6 20 0L61.5 160q8-4 8-12V0Z"/></defs>
+          <use href="#pillar3" fill="url(#glass)"/>
+          <use href="#pillar3" fill="url(#glass-shade)" opacity=".78"/>
+          <use href="#rim" y="150"/>
+          <use href="#rim" y="5" opacity=".84"/>
+          <use href="#cap"/>
+        </g>
+        <g transform="translate(325 145)" opacity="0.93">
+          <defs><path id="pillar2" d="M-69.5 0V107q0 8 8 12L-10 143q10 4.6 20 0L61.5 119q8-4 8-12V0Z"/></defs>
+          <use href="#pillar2" fill="url(#glass)"/>
+          <use href="#pillar2" fill="url(#glass-shade)" opacity=".78"/>
+          <use href="#rim" y="109"/>
+          <use href="#rim" y="5" opacity=".84"/>
+          <use href="#cap"/>
+        </g>
+        <g transform="translate(221 202)" opacity="0.79">
+          <defs><path id="pillar1" d="M-69.5 0V71q0 8 8 12L-10 107q10 4.6 20 0L61.5 83q8-4 8-12V0Z"/></defs>
+          <use href="#pillar1" fill="url(#glass)"/>
+          <use href="#pillar1" fill="url(#glass-shade)" opacity=".78"/>
+          <use href="#rim" y="73"/>
+          <use href="#rim" y="5" opacity=".84"/>
+          <use href="#cap"/>
+        </g>
+        <g transform="translate(117 259)" opacity="0.65">
+          <defs><path id="pillar0" d="M-69.5 0V35q0 8 8 12L-10 71q10 4.6 20 0L61.5 47q8-4 8-12V0Z"/></defs>
+          <use href="#pillar0" fill="url(#glass)"/>
+          <use href="#pillar0" fill="url(#glass-shade)" opacity=".78"/>
+          <use href="#rim" y="37"/>
+          <use href="#rim" y="5" opacity=".84"/>
+          <use href="#cap"/>
+        </g>
+        <g transform="translate(0 0)">
+          <use href="#arrow" x="6" y="22" fill="#311592" opacity=".16" filter="url(#cast)"/>
+          <use href="#arrow" x="3" y="11" fill="url(#arrow-side)" stroke="url(#arrow-side)" stroke-width="2" stroke-linejoin="round"/>
+          <use href="#arrow" x="2" y="8" fill="url(#arrow-side)" stroke="url(#arrow-side)" stroke-width="2"/>
+          <use href="#arrow" x="1" y="4" fill="url(#arrow-side)" stroke="url(#arrow-side)" stroke-width="2"/>
+          <use href="#arrow" fill="url(#arrow-face)" stroke="#edeaff" stroke-width="1.3" stroke-linejoin="round"/>
+          <use href="#arrow" fill="url(#arrow-shine)"/>
+        </g>
+        <use href="#star" transform="translate(182 87) scale(.87)" fill="#8868ff"/>
+        <use href="#star" transform="translate(153 109) scale(.36)" fill="#fff"/>
+        <use href="#star" transform="translate(534 178) scale(.53)" fill="#fff"/>
+        <use href="#star" transform="translate(508 278) scale(.45)" fill="#6841ee"/>
+      </svg>
+    </div>
+    <div class="panel decision" id="decision" hidden>
+      <div class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span><h2>Начать с вечера и сохранить поддержку подрядчика</h2></div>
+      <ol class="grid three">
+        <li><h3>Провести пилот</h3><p>Организовать свою смену с <b>18:30 до 22:30</b> ежедневно. Часть контактов оставить подрядчику для сравнения и договориться с ним о помощи в оба дня пика.</p></li>
+        <li><h3>Сравнить результаты</h3><p>В одни и те же часы случайно распределять контакты между командами. Отдельно для тёплых и горячих сравнить долю ответов человека за 15 минут и долю полных оплат за 14 дней.</p></li>
+        <li><h3>Решить, расширять ли отдел</h3><p>Для полного дня ориентир при 5/2 — <b>10 человек</b>, с запасом по сценарию — <b>12</b>. Переходить на свой отдел стоит, если сервис улучшится, а дополнительная маржа покроет затраты.</p></li>
+      </ol>
+      <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Для расчёта вечерней смены нужно время обработки заявки. Для оценки окупаемости нужны выручка и расходы обеих команд.</span></p>
+    </div>
+  </section>
+  <section class="section" id="traffic" aria-labelledby="traffic-title">
+    <div class="section-head">
+      <h2 id="traffic-title">Динамика спроса</h2>
+      <div class="tabs" id="month" role="group" aria-label="Месяц для сравнения">
+        <button type="button" aria-pressed="false">Июнь</button>
+        <button type="button" aria-pressed="false">Июль</button>
+        <button type="button" aria-pressed="true">Август</button>
+      </div>
+    </div>
+    <div class="grid three traffic">
+      <article class="panel trend" id="warm">
+        <div class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-warm"/></svg></span><h3>Тёплые контакты</h3></div>
+        <div class="kpi"><span class="number">176</span><span class="unit">в день</span><span class="growth"></span></div>
+        <figure></figure>
+      </article>
+      <article class="panel trend hot" id="hot">
+        <div class="card-head"><span class="tile peach"><svg class="icon" aria-hidden="true"><use href="#i-hot"/></svg></span><h3>Горячие заявки</h3></div>
+        <div class="kpi"><span class="number">18</span><span class="unit">в день</span><span class="growth"></span></div>
+        <figure></figure>
+      </article>
+      <article class="panel peak">
+        <div class="card-head"><span class="tile amber"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg></span><h3>Дни запуска</h3><span class="badge neutral">Пик · 2 дня</span></div>
+        <div class="kpi"><span class="number">420</span><span class="unit">контактов</span></div>
+        <p class="soft">В среднем за день запуска</p>
+        <dl class="peaks">
+          <div><dt>Максимум контактов</dt><dd>690</dd></div>
+          <div><dt>Пик горячих заявок</dt><dd>86</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="sr-only" role="status" id="traffic-update"></p>
+  </section>
+  <section id="outsource" class="section" aria-labelledby="outsource-title">
+    <div class="section-head">
+      <h2 id="outsource-title">Работа аутсорса</h2>
+    </div>
+    <div class="grid">
+      <article class="panel service">
+        <div class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-time"/></svg></span><h3>Скорость ответа</h3></div>
+        <div class="response"><b class="number">8 ч 40 мин</b><span class="soft">медиана первого касания</span></div>
+        <div class="speed">
+          <div class="row"><span>Ответ за 15 минут</span><strong>6%</strong></div>
+          <div class="track" aria-hidden="true"><span style="width:6%"></span></div>
+          <div class="row"><span>Ответ за 3 рабочих часа</span><strong>34%</strong></div>
+          <div class="track" aria-hidden="true"><span style="width:34%"></span></div>
+        </div>
+        <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg><span>На <b>65% сообщений</b> сначала отвечает только автоматика.</span></p>
+      </article>
+      <article class="panel activity">
+        <div class="card-head"><span class="tile blue"><svg class="icon" aria-hidden="true"><use href="#i-headset"/></svg></span><h3>Команда подрядчика</h3></div>
+        <dl class="pair crew">
+          <div><dt>Всего менеджеров</dt><dd class="number">12</dd></div>
+          <div><dt>В среднем в смене</dt><dd class="number">9,2</dd></div>
+        </dl>
+        <h4>На одного менеджера в день</h4>
+        <dl class="pair activity-data">
+          <div><dt>Попыток звонка</dt><dd>96</dd></div>
+          <div><dt>Сообщений</dt><dd>118</dd></div>
+          <div><dt>На телефоне с гудками</dt><dd>128 мин</dd></div>
+          <div><dt>Учтённой активности</dt><dd>6,2 ч</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+  <section id="funnel" class="section" aria-labelledby="funnel-title">
+    <div class="section-head">
+      <h2 id="funnel-title">Воронка продаж</h2>
+      <div class="tabs" id="segment" role="group" aria-label="Группа для воронки">
+        <button type="button" aria-pressed="true">Тёплые</button>
+        <button type="button" aria-pressed="false">Горячие</button>
+      </div>
+    </div>
+    <div class="panel funnel" id="flow">
+      <div class="row funnel-caption">
+        <h3>На 100 тёплых контактов</h3>
+        <span class="badge" id="paid">7% полных оплат</span>
+      </div>
+      <ol class="stages">
+        <li><span>Тёплые контакты</span><b>100</b></li>
+        <li><span>Начали диалог</span><b>64</b></li>
+        <li><span>Оформили заказ или внесли деньги</span><b>18</b></li>
+        <li><span>Полностью оплатили за&nbsp;14&nbsp;дней</span><b>7</b></li>
+      </ol>
+      <svg class="ribbon" aria-hidden="true" viewBox="0 0 1000 100" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="river"><stop stop-color="var(--light)"/><stop offset=".32" stop-color="var(--middle)"/><stop offset="1" stop-color="var(--dark)"/></linearGradient>
+          <clipPath id="round"><rect width="1000" height="100" rx="10"/></clipPath>
+        </defs>
+        <g clip-path="url(#round)">
+          <rect width="1000" height="100" fill="var(--pale)"/>
+          <path id="stream" fill="url(#river)"/>
+          <path d="M250 0V100M500 0V100M750 0V100" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/>
+        </g>
+      </svg>
+      <p class="insight"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span id="insight"></span></p>
+      <span class="sr-only" id="flow-update" role="status"></span>
+    </div>
+  </section>
+  <section id="team" class="section" aria-labelledby="team-title">
+    <div class="section-head">
+      <h2 id="team-title">Нагрузка и штат</h2>
+      <span class="with-icon soft"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>7 дней в неделю</span>
+    </div>
+    <div class="grid planning">
+      <article class="panel shift">
+        <div class="card-head"><span class="tile"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></span><h3>Калькулятор смены</h3></div>
+        <p class="soft">Нужно 48 полезных часов в день. Один менеджер даёт 7 полезных часов за смену.</p>
+        <div class="row slider-title">
+          <label for="people">Менеджеров в смене</label>
+          <div class="stepper">
+            <button type="button" id="less" aria-label="На одного менеджера меньше" aria-controls="people"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <span id="count" aria-hidden="true">7</span>
+            <button type="button" id="more" aria-label="На одного менеджера больше" aria-controls="people"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+        <input id="people" type="range" value="7" min="4" max="12" step="1" aria-describedby="shift-guide">
+        <div class="ticks" aria-hidden="true"><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+        <div id="calculation" role="status" aria-atomic="true">
+          <dl class="pair shift-info">
+            <div><dt>Нужно на человека</dt><dd id="personal">6,86 ч</dd></div>
+            <div><dt>Доступно за смену</dt><dd id="capacity">49 ч</dd></div>
+          </dl>
+          <p class="shift-state"><b id="state">Баланс</b><span id="difference">Остаётся 1 ч</span></p>
+        </div>
+        <p id="shift-guide" class="fine">Баланс — минимальный целый состав, который покрывает 48 часов. Каждый следующий менеджер даёт резерв.</p>
+      </article>
+      <article class="panel roster">
+        <div class="card-head"><span class="tile blue"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span><h3>Базовый штат на неделю</h3></div>
+        <p class="soft">Ежедневный минимум — 7 менеджеров. За неделю нужно 48 × 7 = 336 полезных часов, или 48 смен по 7 часов.</p>
+        <table>
+          <caption class="sr-only">Штат в людях для фиксированного спроса 48 часов в день, независимо от выбора в калькуляторе</caption>
+          <thead><tr><th scope="col">График</th><th scope="col">По часам</th><th scope="col">Полные<br>смены</th><th scope="col">С&nbsp;запасом</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">6/1</th><td>8</td><td>9</td><td>10</td></tr>
+            <tr><th scope="row">5/2</th><td>9,6 → 10</td><td>10</td><td>12</td></tr>
+          </tbody>
+        </table>
+        <p class="soft"><b>Почему 9 вместо 8 при 6/1?</b> Семь полных выходов каждый день дают 49 смен в неделю. Восемь человек по шесть смен обеспечивают только 48.</p>
+        <div class="reserve">
+          <h4>Сценарий с запасом</h4>
+          <p>Допустим, 10% смен недоступны из-за отпусков и болезней. На два дня пика добавим по два выхода. Объём запаса нужно проверить на запуске.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="methods" class="section" aria-labelledby="methods-title">
+    <div class="section-head">
+      <h2 id="methods-title">Методика и ограничения</h2>
+    </div>
+    <div class="panel methodology">
+      <details>
+        <summary>Как читать динамику и воронку<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div>
+          <p>Данные вымышлены. В основе графиков — среднее число новых тёплых контактов и горячих заявок за день с учётом выходных. У каждого графика своя шкала от нуля. Линии соединяют три среднемесячные точки. Прирост равен (текущий месяц / предыдущий − 1) × 100%. В августе по сравнению с июнем тёплых контактов стало на 91,3% больше, а горячих заявок — на 100%.</p>
+          <p>Тёплые контакты и горячие заявки могут пересекаться. Мы не складываем эти потоки. Воронка показывает число человек на каждом этапе из исходных 100 в своей группе. Заказ или взнос ещё не означает полную оплату. Итог за 14 дней — 7 из 100 и 43 из 100 соответственно.</p>
+          <p>Данные о пиках, скорости ответа и воронке даны без разбивки по месяцам. Они не зависят от выбранного месяца. Пик горячих заявок и общий максимум могли прийтись на разные дни.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Как считаем смену, штат и резерв<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div>
+          <p>48 полезных часов в день и 7 часов от одного менеджера — допущения. Для N человек требуется 48 / N часов на каждого. Вместе они дают 7 × N часов. Если 7 × N &lt; 48, есть дефицит. Минимум для баланса — 7 человек, с 8 начинается резерв. Калькулятор меняет состав одной смены, таблица всегда рассчитана для базовой потребности.</p>
+          <p><b>По часам.</b> На неделю нужно 48 × 7 / 7 = 48 эквивалентных смен. При шести сменах на человека это 48 / 6 = 8 человек. При пяти — 48 / 5 = 9,6, округляем вверх до 10. Расчёт по часам допускает гибкое распределение времени.</p>
+          <p><b>Полные смены.</b> Округляем 48 / 7 вверх каждый день. Нужно 7 × 7 = 49 выходов. При 6/1 это 49 / 6 ≈ 8,17 → 9 человек, при 5/2 — 49 / 5 = 9,8 → 10.</p>
+          <p><b>С запасом.</b> Для недели запуска берём 49 + 2 × 2 = 53 выхода. При доступности 90% нужно 53 / (6 × 0,9) ≈ 9,81 → 10 человек или 53 / (5 × 0,9) ≈ 11,78 → 12. Это сценарий для планирования. Без времени обработки заявки нельзя гарантировать покрытие пика в 690 контактов.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Что проверить перед расширением отдела<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div>
+          <p>64% вечерних контактов не обязательно требуют 64% трудозатрат. Для расписания нужны почасовой поток, длительность обработки, повторные касания и фактическое покрытие по часам. Учтённая активность не равна полезной работе. Звонки могут входить в 6,2 часа, а гудки не равны времени разговора.</p>
+          <p>Нужно отдельно измерять первый ответ человека и автоответ, уточнить правила отсчёта рабочих часов. Доли ответов за 15 минут и за 3 рабочих часа нельзя складывать. Текущая воронка не доказывает, что задержка вызвала потерю оплат.</p>
+          <p>До решения о переходе сравните сопоставимые группы после полного 14-дневного окна. Нужны выручка, возвраты, маржа, расходы на подрядчика и свой отдел, включая найм, обучение, руководство и инструменты. Данных для вывода об окупаемости пока нет.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="container footer">
+  <span><b>NovaSkill</b><span> · </span>Учебный отчёт на вымышленных данных</span>
+  <a href="#overview" class="with-icon">К началу<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+</footer>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const all = selector => Array.from(document.querySelectorAll(selector));
+const format = (n, decimals = 1) => n.toLocaleString('ru-RU', { maximumFractionDigits: decimals });
+const monthNames = ['Июнь', 'Июль', 'Август'];
+const demand = { warm: [92,127,176], hot: [9,14,18] };
+
+function switcher(selector, onChange) {
+  const buttons = all(selector+' button');
+  function select(i) {
+    buttons.forEach((btn, j) => btn.setAttribute('aria-pressed', String(j===i)));
+    onChange(i);
+  }
+  buttons.forEach((button, i) => {
+    button.addEventListener('click', () => select(i));
+    button.addEventListener('keydown', e => {
+      const dir = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+      if (!dir) return;
+      e.preventDefault();
+      const next = (i + dir + buttons.length) % buttons.length;
+      buttons[next].focus();
+      select(next);
+    });
+  });
+  select(buttons.findIndex(btn => btn.getAttribute('aria-pressed')==='true'));
+}
+
+// Масштаб каждой линии свой. Точки соответствуют только трём исходным наблюдениям.
+function trend(type, index) {
+  const panel = $('#'+type), values = demand[type];
+  const amount = values[index], growth = panel.querySelector('.growth');
+  panel.querySelector('.number').textContent = amount;
+  growth.classList.toggle('base',index===0);
+  growth.innerHTML = index===0 ? 'База' :
+    '<svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>+' +
+    format(100 * (amount / values[index-1] - 1)) + '% <span>к '+ (index===1 ? 'июню' : 'июлю') + '</span>';
+  const maximum = Math.max(...values);
+  const points = values.map((v,i) => [8+i*42, 100 - 74*v/maximum]);
+  const coords = points.map(([x,y]) => x+','+y).join(' ');
+  const ticks = monthNames.map((m,i)=>'<span class="'+ (i===index?'selected':'') +'">'+m+'</span>').join('');
+  panel.querySelector('figure').innerHTML =
+    '<figcaption class="sr-only">В среднем в день. '+values.map((v,i)=>monthNames[i]+' — '+v).join(', ')+'</figcaption>'+
+    '<div class="plot" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">'+
+    '<defs><linearGradient id="shade-'+type+'" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/></linearGradient></defs>'+
+    '<path d="M0 25H100M0 65H100" class="guides" vector-effect="non-scaling-stroke"/>'+
+    '<polygon points="8,100 '+coords+' 92,100" fill="url(#shade-'+type+')"/>'+
+    '<polyline class="series" points="'+coords+'"/></svg>'+
+    points.map(([x,y],i)=>'<span class="point '+(i===index?'selected':'')+'" style="--x:'+x+'%;--y:'+y+'%"><span class="dot"></span><span class="plot-value">'+values[i]+'</span></span>').join('')+
+    '</div><div class="months" aria-hidden="true">'+ticks+'</div>';
+}
+switcher('#month',i=>{
+  trend('warm',i);
+  trend('hot',i);
+  $('#traffic-update').textContent=monthNames[i]+'. В день в среднем '+demand.warm[i]+' тёплых контактов и '+demand.hot[i]+' горячих заявок.';
+});
+// Ширина каждого горизонтального участка одинакова, высота равна числу из 100.
+const funnels = [
+  {title:'На 100 тёплых контактов', group:'Тёплые контакты', values:[100,64,18,7],
+   note:'<b>Больше всего контактов теряем после начала диалога.</b> Из 64 собеседников 46 не дошли до заказа или взноса.'},
+  {title:'На 100 горячих заявок', group:'Горячие заявки', values:[100,82,61,43],
+   note:'<b>Больше всего контактов теряем после начала диалога.</b> Из 82 собеседников 21 не дошёл до заказа или взноса.'}
+];
+function ribbon(values) {
+  const edge = (sign, start) => {
+    const y = i => 50 + sign * values[i] / 2;
+    let result = start+'0 '+y(0);
+    for(let i=1; i<values.length; i++) {
+      const x = 250*i;
+      result += ' H'+(x-100)+' C'+x+' '+y(i-1)+' '+x+' '+y(i)+' '+(x+100)+' '+y(i);
+    }
+    return result+' H1000';
+  };
+  return edge(-1,'M')+'V100H0Z '+edge(1,'M')+'V100H0Z';
+}
+$('#stream').setAttribute('fill-rule','evenodd');
+switcher('#segment', i=>{
+  const {title,group,values,note} = funnels[i];
+  $('#flow').classList.toggle('hot',i===1);
+  $('#flow h3').textContent=title;
+  $('#paid').textContent=values[3]+'% полных оплат';
+  $('.stages span').textContent=group;
+  all('.stages li').forEach((li,j)=>{
+    li.querySelector('b').textContent=values[j];
+    li.style.setProperty('--width', values[j]+'%');
+  });
+  $('#stream').setAttribute('d',ribbon(values));
+  $('#insight').innerHTML=note;
+  $('#flow-update').textContent = title+'. Начали диалог — '+values[1]+', заказ или взнос — '+values[2]+', оплатили полностью за 14 дней — '+values[3]+'.';
+});
+
+const people = $('#people');
+const required = 48, shiftHours = 7, minimum = Math.ceil(required/shiftHours);
+function updateShift(){
+  const n=people.valueAsNumber, capacity=n*shiftHours, diff=capacity-required;
+  const min=Number(people.min), max=Number(people.max);
+  $('#count').textContent=n;
+  $('#less').disabled=n===min;
+  $('#more').disabled=n===max;
+  people.style.setProperty('--pct',100*(n-min)/(max-min)+'%');
+  all('.ticks span').forEach(t=>t.classList.toggle('selected',Number(t.textContent)===n));
+  $('#personal').textContent=format(required/n,2)+' ч';
+  $('#capacity').textContent=capacity+' ч';
+  $('#state').textContent=n<minimum?'Дефицит':n===minimum?'Баланс':'Резерв';
+  $('#difference').textContent=(diff<0?'Не хватает ':'Остаётся ')+Math.abs(diff)+' ч';
+  $('.shift-state').classList.toggle('deficit',diff<0);
+  $('.shift-state').classList.toggle('extra',n>minimum);
+}
+people.addEventListener('input',updateShift);
+$('#less').addEventListener('click',()=>{ people.stepDown(); updateShift(); });
+$('#more').addEventListener('click',()=>{ people.stepUp(); updateShift(); });
+updateShift();
+
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const decision = $('#decision'), showButton = $('#show-decision');
+showButton.addEventListener('click',()=>{
+  decision.hidden=!decision.hidden;
+  showButton.setAttribute('aria-expanded',String(!decision.hidden));
+  showButton.firstChild.nodeValue=decision.hidden?'Показать рекомендацию':'Скрыть рекомендацию';
+  // После раскрытия оставляем переключатель и начало решения в поле зрения.
+  if(!decision.hidden && decision.getBoundingClientRect().bottom > window.innerHeight-24){
+    showButton.scrollIntoView({block:'start', behavior:motion.matches?'instant':'smooth'});
+  }
+});
+
+const menu=$('.menu'), nav=$('#nav'), header=$('.header');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('visible',open);
+  menu.querySelector('use').setAttribute('href',open?'#i-x':'#i-menu');
+}
+menu.addEventListener('click',()=>{
+  const open=!nav.classList.contains('visible');
+  setMenu(open);
+  if(open) nav.querySelector('a').focus();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && nav.classList.contains('visible')) {
+    setMenu(false); menu.focus();
+  }
+});
+document.addEventListener('click',e=>{
+  if(!menu.contains(e.target)) setMenu(false);
+});
+header.addEventListener('focusout',e=>{
+  if(!header.contains(e.relatedTarget)) setMenu(false);
+});
+const sections=all('main > section'), links=all('.nav-link, #method-link');
+function highlight(){
+  const threshold = header.offsetHeight+Math.min(165,innerHeight*.24);
+  let id='overview';
+  sections.forEach(s=>{ if(s.getBoundingClientRect().top<=threshold) id=s.id; });
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-2) id='methods';
+  for (const link of links){
+    if(link.hash==='#'+id) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll',highlight,{passive:true});
+window.addEventListener('resize',()=>{setMenu(false);highlight()});
+highlight();
+</script>
+</body>
+</html>
